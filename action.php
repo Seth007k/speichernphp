@@ -1,0 +1,25 @@
+<?php
+// Überprüfen, ob Formular abgesendet wurde
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $name = trim($_POST['name'] ?? '');
+    $nachricht = trim($_POST['nachricht'] ?? '');
+
+    // Validierung
+    if ($name !== '' && $nachricht !== '') {
+
+        // Datei definieren 
+        $datei = "gespeicherte-daten.txt";
+
+        $eintrag = "Name: $name\nNachricht: $nachricht\n---\n";
+
+        // Eintrag an Datei anhängen 
+        file_put_contents($datei, $eintrag, FILE_APPEND);
+
+        echo "<p>✅ Daten wurden erfolgreich gespeichert!</p>";
+    } else {
+        echo "<p>Bitte alle Felder ausfüllen!</p>";
+    }
+} else {
+    echo "<p>Kein Formular gesendet.</p>";
+}
