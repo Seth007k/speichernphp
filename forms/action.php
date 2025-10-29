@@ -9,16 +9,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($name !== '' && $nachricht !== '') {
 
         // Datei definieren 
-        $datei = "gespeicherte-daten.txt";
+        $datei = __DIR__ . '/../data/gespeicherte-daten.txt';
 
         $eintrag = "Name: $name\nNachricht: $nachricht\n---\n";
 
         // Eintrag an Datei anhängen 
         file_put_contents($datei, $eintrag, FILE_APPEND);
 
-        echo "<p>✅ Daten wurden erfolgreich gespeichert!</p>";
+        echo "<p>Daten wurden erfolgreich gespeichert!</p>";
+        echo "<p><a href='index.html'>Zurück zum Formular</a></p>";
+        echo "<p><a href='anzeigen.php'>Gespeicherte Daten anzeigen</a></p>";
     } else {
         echo "<p>Bitte alle Felder ausfüllen!</p>";
+        echo "<p><a href='index.html'>Zurück zum Formular</a></p>";
+
     }
 } else {
     echo "<p>Kein Formular gesendet.</p>";
