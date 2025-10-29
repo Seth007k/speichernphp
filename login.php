@@ -1,19 +1,21 @@
 <?php
 session_start();
-require_once __DIR__ . '/includes/config.php';
+require_once 'includes\config.php'; // USERNAME und PASSWORD
 
-// Wenn das Formular abgeschickt wurde
+$message = '';
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $user = $_POST['username'] ?? '';
-    $pass = $_POST['password'] ?? '';
+    $username = $_POST['username'] ?? '';
+    $password = $_POST['password'] ?? '';
 
-    if ($user === USERNAME && $pass === PASSWORD) {
-        // Login erfolgreich → Session setzen
+    if ($username === USERNAME && $password === PASSWORD) {
+        // Login erfolgreich
         $_SESSION['logged_in'] = true;
-        header('Location: forms/anzeigen.php');
+        $_SESSION['user_id'] = 1; 
+        header('Location: dashboard.php');
         exit;
     } else {
-        $fehler = "Falscher Benutzername oder Passwort!";
+        $message = 'Benutzername oder Passwort falsch!';
     }
 }
 ?>
@@ -21,18 +23,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <title>Login</title>
+<meta charset="UTF-8">
+<title>Login</title>
 </head>
 <body>
-    <h2>Login</h2>
 
-    <?php if (!empty($fehler)) echo "<p style='color:red;'>$fehler</p>"; ?>
+<h2>Login</h2>
 
-    <form method="post">
-        <label>Benutzername: <input type="text" name="username"></label><br><br>
-        <label>Passwort: <input type="password" name="password"></label><br><br>
-        <button type="submit">Anmelden</button>
-    </form>
+<?php if ($message) echo "<p style='color:red;'>$message</p>"; ?>
+
+<form method="post" action="">
+    <label for="username">Benutzername:</label><br>
+    <input type="text" id="username" name="username" required><br><br>
+
+    <label for="password">Passwort:</label><br>
+    <input type="password" id="password" name="password" required><br><br>
+
+    <input type="submit" value="Login">
+</form>
+
 </body>
 </html>
